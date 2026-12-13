@@ -1,0 +1,147 @@
+////
+Copyright 2026 Peter Dimov
+Distributed under the Boost Software License, Version 1.0.
+https://www.boost.org/LICENSE_1_0.txt
+////
+
+[#shared_mutex]
+# <boost/compat/shared_mutex.hpp>
+:idprefix: ref_shared_mutex_
+
+## Description
+
+The header `<boost/compat/shared_mutex.hpp>` implements, in a portable way, the
+{cpp}17 `std::shared_mutex` class.
+
+If a thread has exclusive ownership of a shared mutex, no other thread can hold
+the same mutex.
+
+If, however, a thread has shared ownership of a shared mutex, other threads can
+also acquire shared ownership of the same mutex.
+
+Shared mutexes are also known as read-write locks.
+
+## Example
+
+```cpp
+#include <boost/compat/shared_mutex.hpp>
+#include <boost/compat/shared_lock.hpp>
+
+boost::compat::shared_mutex m;
+
+boost::compat::shared_lock<boost::compat::shared_mutex> guard( m );
+
+// we now own `m` in shared mode
+// other shared locks are still allowed, but exclusive locks will wait
+```
+
+## Synopsis
+
+```cpp
+namespace boost {
+namespace compat {
+
+class shared_mutex
+{
+public:
+
+    shared_mutex();
+    ~shared_mutex();
+
+    shared_lock( shared_lock const& ) = delete;
+    shared_lock& operator=( shared_lock const& ) = delete;
+
+    // exclusive ownership
+
+    void lock();
+    bool try_lock();
+    void unlock();
+
+    // shared ownership
+
+    void lock_shared();
+    bool try_lock_shared();
+    void unlock_shared();
+};
+
+} // namespace compat
+} // namespace boost
+```
+
+## Constructor
+
+```cpp
+shared_lock();
+```
+
+[horizontal]
+Effects:;; Initializes `*this`.
+
+## Destructor
+
+```cpp
+~shared_lock();
+```
+
+[horizontal]
+Effects:;; Destroys `*this`.
+
+## Exclusive Ownership
+
+### lock
+
+```cpp
+void lock();
+```
+
+[horizontal]
+Effects:;; Blocks the calling thread until exclusive ownership of the mutex can be obtained.
+
+### try_lock
+
+```cpp
+bool try_lock();
+```
+
+[horizontal]
+Effects:;; Attempts to obtain exclusive ownership of the mutex for the calling thread without blocking. If ownership is not obtained, there is no effect and the function returns immediately.
+Returns:;; `true` if exclusive ownership has been obtained, `false` otherwise.
+
+### unlock
+
+```cpp
+void unlock();
+```
+
+[horizontal]
+Effects:;; Releases the calling thread's exclusive ownership of the mutex.
+
+## Shared Ownership
+
+### lock
+
+```cpp
+void lock_shared();
+```
+
+[horizontal]
+Effects:;; Blocks the calling thread until shared ownership of the mutex can be obtained.
+
+### try_lock
+
+```cpp
+bool try_lock_shared();
+```
+
+[horizontal]
+Effects:;; Attempts to obtain shared ownership of the mutex for the calling thread without blocking. If ownership is not obtained, there is no effect and the function returns immediately.
+Returns:;; `true` if shared ownership has been obtained, `false` otherwise.
+
+### unlock
+
+```cpp
+void unlock_shared();
+```
+
+[horizontal]
+Effects:;; Releases the calling thread's shared ownership of the mutex.
