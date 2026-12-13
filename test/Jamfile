@@ -121,3 +121,12 @@ run to_array_rvalue_test.cpp ;
 run to_underlying_test.cpp ;
 
 run nontype_test.cpp ;
+
+run shared_mutex_test.cpp ;
+run shared_mutex_test2.cpp ;
+run shared_mutex_test3.cpp ;
+run shared_mutex_test4.cpp ;
+run shared_mutex_test5.cpp ;
+run shared_mutex_test6.cpp ;
+run shared_mutex_test7.cpp ;
+run shared_mutex_test8.cpp ;
